@@ -13,8 +13,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <title>Sophie Luu | Portfolio</title>
   <meta name="description" content="Portfolio of Sophie Luu — product design, data analytics, and creative technology projects.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/shared.css">
-  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="../assets/shared.css?v=2026-12-16">
+  <link rel="stylesheet" href="../assets/portfolio.css?v=2026-12-16b">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -41,24 +41,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="nav-dropdown" id="nav-dropdown"></div>
 
   <div class="page-hero">
-    <p class="page-eyebrow">Selected work</p>
     <h1 class="page-title">Portfolio</h1>
   </div>
 
   <div class="portfolio-body">
 
-    <!-- Design & Engineering -->
-    <div class="section-label-wrap">
-      <p class="section-label" style="margin-top:0;">Design &amp; Engineering</p>
-      <img src="../assets/character.svg" class="section-peek" alt="" aria-hidden="true">
+    <div class="grid-peek-wrap" aria-hidden="true">
+      <img src="../assets/character.svg" class="grid-peek" alt="">
     </div>
     <div class="project-grid">
 
-      <div class="project-card featured">
+      <div class="project-card bardo-card">
+        <a href="/project-bardo" class="project-card-link" aria-label="View Bardo: Bar Ordering App project"></a>
+        <div class="bardo-card-art" aria-hidden="true">
+          <div class="bardo-card-brand">
+            <img src="../assets/projects/bardo/wordmark.png" alt="" fetchpriority="high" decoding="async">
+            <p>Between you and the bar.</p>
+          </div>
+          <div class="bardo-card-shot">
+            <img class="bardo-card-phone" src="../assets/projects/bardo/screen-menu.png" alt="" decoding="async">
+            <img class="bardo-card-drink" src="../assets/projects/bardo/kit/drink-x1.png" alt="" decoding="async" style="left:2%;top:58%">
+            <img class="bardo-card-drink" src="../assets/projects/bardo/kit/drink-h2.png" alt="" decoding="async" style="left:70%;top:14%">
+          </div>
+        </div>
+        <div class="project-card-inner">
+          <div class="project-name">Bardo: Bar Ordering App</div>
+        </div>
+      </div>
+
+
+      <div class="project-card">
         <a href="/project-measurely" class="project-card-link" aria-label="View Measurely: Assistive Baking Device project"></a>
         <img src="../assets/projects/measurely/measurely_cover-card.jpg" width="2400" height="1600" fetchpriority="high" decoding="async" alt="Measurely: Assistive Baking Device" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
         <div class="project-card-inner">
-          <div class="project-number">01</div>
           <div class="project-name">Measurely: Assistive Baking Device</div>
         </div>
       </div>
@@ -67,7 +82,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/project-microgreen" class="project-card-link" aria-label="View Microgreen Grow Cabinet project"></a>
         <img src="../assets/projects/microgreen/final_product-card.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Microgreen Grow Cabinet" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
         <div class="project-card-inner">
-          <div class="project-number">02</div>
           <div class="project-name">Microgreen Grow Cabinet</div>
         </div>
       </div>
@@ -76,7 +90,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/project-chessboard" class="project-card-link" aria-label="View Ceramic Chessboard Table project"></a>
         <img src="../assets/projects/chessboard/stages_top_angle-card.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Ceramic Chessboard Table" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;">
         <div class="project-card-inner">
-          <div class="project-number">03</div>
           <div class="project-name">Ceramic Chessboard Side Table</div>
         </div>
       </div>
@@ -85,7 +98,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/project-plantcare" class="project-card-link" aria-label="View Automated Plant Care System project"></a>
         <img src="../assets/projects/plantcare/final_product-card.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Automated Plant Care System" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
         <div class="project-card-inner">
-          <div class="project-number">04</div>
           <div class="project-name">Automated Plant Care System</div>
         </div>
       </div>
@@ -94,16 +106,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/project-whiterabbit" class="project-card-link" aria-label="View Packaging Redesign: White Rabbit project"></a>
         <img src="../assets/projects/whiterabbit/final_product-card.jpg" width="1400" height="1247" loading="lazy" decoding="async" alt="Packaging Redesign: White Rabbit" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
         <div class="project-card-inner">
-          <div class="project-number">05</div>
           <div class="project-name">Packaging Redesign: White Rabbit</div>
         </div>
       </div>
 
-      <div class="project-card featured">
+      <div class="project-card">
         <a href="/project-bookshelf" class="project-card-link" aria-label="View Slotted Bookshelf project"></a>
         <img src="../assets/projects/bookshelf/final_product-card.jpg" width="2400" height="1800" loading="lazy" decoding="async" alt="Slotted Bookshelf" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
         <div class="project-card-inner">
-          <div class="project-number">06</div>
           <div class="project-name">Slotted Bookshelf</div>
         </div>
       </div>
@@ -133,6 +143,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </svg>
   </div>
 
-  <script src="../assets/main.js"></script>
+  <script src="../assets/main.js?v=2026-12-16"></script>
 </body>
 </html>

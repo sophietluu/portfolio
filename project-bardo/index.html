@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WCTJX9RR');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sophie Luu | Bardo</title>
+  <meta name="description" content="Bardo — a bar ordering app and brand system by Sophie Luu. A product design case study.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/shared.css?v=2026-12-16">
+  <link rel="stylesheet" href="../assets/project.css?v=2026-12-16">
+  <link rel="preload" href="../fonts/Alata-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/Gluten-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Bardo's fonts, self-hosted (Latin subset). Both are SIL Open Font License 1.1, from Google Fonts. */
+    @font-face {
+      font-family: 'Alata';
+      src: url('../fonts/Alata-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Gluten';
+      src: url('../fonts/Gluten-Variable.woff2') format('woff2');
+      font-weight: 100 900; font-style: normal; font-display: swap;
+    }
+    /* ── Bardo case study: page-specific pieces ── */
+    .bardo-plum { --b-plum:#3B2E33; --b-purple:#68535C; --b-cream:#F8EED7; --b-rust:#BC431A; --b-night:#231A1E; }
+
+
+    /* Overview: the brand kit and the prototype, between the intro and the problem table */
+    .bh-grid { margin: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(2rem, 4vw, 3rem); }
+    .bh-kit, .bh-app { font-family: 'Alata', var(--font-body); }
+    .bh-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .3fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: stretch; }
+    .bh-slides, .bh-phone { margin-top: auto; }
+    .bh-kit, .bh-app { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+    .bh-title { font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1.1; margin-top: clamp(1rem, 2.5vw, 1.75rem); color: var(--ink); }
+    .bh-sub { font-size: clamp(.8rem, 1.3vw, 1.05rem); color: var(--soft); margin-top: .35rem; }
+
+    /* Stacked slides: sizes inside scale with the stack's width */
+    .bh-slides { position: relative; container-type: inline-size; aspect-ratio: 16 / 10.4; }
+    .bh-slide {
+      position: absolute; width: 82%; aspect-ratio: 16 / 9;
+      background: #3B2E33; box-shadow: 0 1.5cqw 4cqw rgba(35,26,30,.3);
+      padding: 3.2cqw 3.6cqw; transition: transform .45s cubic-bezier(.65,0,.35,1);
+    }
+    .bh-slide .k { display: block; font-size: 1.35cqw; letter-spacing: .06em; text-transform: uppercase; color: rgba(248,238,215,.85); }
+    .bh-slide.s3 { left: 18%; top: 7.5%; }
+    .bh-slide.s2 { left: 9%; top: 14.5%; }
+    .bh-slide.s1 { left: 0; top: 21.5%; }
+    .bh-kit:hover .s3 { transform: translate(2cqw, -1.5cqw); }
+    .bh-kit:hover .s2 { transform: translate(1cqw, -.75cqw); }
+
+    .bh-icons { position: absolute; right: 3.6cqw; top: 3cqw; display: flex; gap: .8cqw; }
+    .bh-icons img { width: 4.2cqw; height: auto; }
+    .bh-swatches { position: absolute; right: 3.6cqw; top: 6cqw; display: grid; grid-template-columns: repeat(2, 7.5cqw); gap: 1cqw; }
+    .bh-swatches i { height: 10cqw; display: block; }
+
+    .bh-slide .h { display: block; font-size: 3.4cqw; line-height: 1.2; margin: 1.2cqw 0 3cqw; color: #F8EED7; }
+    .bh-logo-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.8cqw; align-items: start; }
+    .bh-logo-row figure { margin: 0; }
+    .bh-logo-row .tile { display: grid; place-items: center; aspect-ratio: 1 / 1.05; }
+    .bh-logo-row .tile.plum { border: .15cqw solid rgba(248,238,215,.35); }
+    .bh-logo-row .tile.cream { background: #F8EED7; }
+    .bh-logo-row .tile img { width: 62%; height: auto; }
+    .bh-logo-row figcaption { font-size: 1.15cqw; color: rgba(248,238,215,.85); margin-top: 1cqw; }
+    .bh-wm img { width: 100%; height: auto; display: block; margin-bottom: 1.6cqw; }
+    .bh-wm .t { display: block; font-size: 1.2cqw; color: #F8EED7; margin-top: 1cqw; }
+    .bh-wm .d { display: block; font-size: 1.05cqw; line-height: 1.45; color: rgba(248,238,215,.85); margin-top: .3cqw; }
+
+    .bh-phone { width: 100%; height: auto; display: block; border: 2px solid var(--ink); box-shadow: 0 10px 30px rgba(35,26,30,.3); transition: transform .45s cubic-bezier(.65,0,.35,1); }
+    .bh-app:hover .bh-phone { transform: translateY(-6px); }
+    .bh-kit:hover .bh-title, .bh-app:hover .bh-title { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+    @media (max-width: 720px) {
+      .bh-grid { grid-template-columns: 1fr; }
+      .bh-app { display: grid; grid-template-columns: 38% 1fr; grid-template-rows: 1fr auto; column-gap: 1.25rem; }
+      .bh-app .bh-phone { grid-row: 1 / span 2; }
+      .bh-app .bh-title { align-self: end; margin-top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .bh-slide, .bh-phone { transition: none; } }
+
+    /* Rows of phone screens with captions */
+    .screens { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .screens figure { margin: 0; }
+    .screens img { width: 100%; height: auto; display: block; border: 2px solid var(--ink); border-radius: 0; background: #3B2E33; }
+    .screens figcaption, .fig-caption {
+      font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--soft); margin-top: .6rem; line-height: 1.5;
+    }
+    @media (max-width: 720px) { .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* Callouts */
+
+    /* Source link in the intro: site colors, not browser blue */
+    .ov-text a, .ov-text a:visited { color: var(--ink); text-decoration: underline; text-decoration-color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
+    .ov-text a:hover { color: var(--primary); text-decoration-color: currentColor; }
+    /* Framing: each problem beside how Bardo addresses it */
+    .ov-pairs { margin: 1.25rem 0 2rem; }
+    /* No load animation on this page's title area */
+    .project-back, .project-title, .project-subtitle, .project-meta { opacity: 1; animation: none; }
+
+    /* Bardo world: while the Brand kit is on screen, the whole page takes on the app's own colors */
+    html.bw {
+      --cream: #3B2E33; --sand: #352A2F; --beige: rgba(248,238,215,.16);
+      --primary: rgba(248,238,215,.8); --ink: #F8EED7; --soft: rgba(248,238,215,.78);
+      --plum: #F8EED7; --taupe: rgba(248,238,215,.3); --rose: rgba(248,238,215,.3);
+    }
+    html.bw.past-middle { background: #231A1E; }
+    html.bw-anim, html.bw-anim * { transition: color .7s ease, background-color .7s ease, border-color .7s ease, fill .7s ease, stroke .7s ease, box-shadow .7s ease !important; }
+
+    /* Inside Bardo world the page follows Bardo's own rules: Alata in one weight, hierarchy from size and
+       color, Gluten only for section headings, cream at 74% for details, square corners, rust only for the main action */
+    /* The kit always sits on its own plum band, so it stays readable while the page fades in and out */
+    #system {
+      --cream: #3B2E33; --beige: rgba(248,238,215,.16); --primary: rgba(248,238,215,.8); --ink: #F8EED7; --soft: rgba(248,238,215,.74);
+      font-family: 'Alata', var(--font-body); color: #F8EED7;
+      background: #3B2E33; box-shadow: 0 0 0 100vmax #3B2E33; clip-path: inset(-3.5rem -100vmax -3rem);
+      margin-bottom: clamp(6rem, 10vw, 8rem);
+    }
+    #system :is(strong, b) { font-weight: 400; color: #F8EED7; }
+    #system .proj-label { font-family: 'Gluten', cursive; font-weight: 400; font-size: 1.625rem; letter-spacing: 0; text-transform: none; color: #F8EED7; }
+    #system h3 { font-family: 'Alata', var(--font-body); font-weight: 400; font-size: 1.75rem; }
+
+    /* Brand kit (option I): parts on open space, no divider lines, then building a drink from its layers */
+    .kit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.5rem; margin: 2rem 0 0; color: #F8EED7; }
+    .kit .full { grid-column: 1 / -1; }
+    .kit .kl, .kit-build .kl { display: block; font-family: 'Gluten', cursive; font-size: 1.1875rem; color: #F8EED7; margin-bottom: .9rem; }
+    .kit p.note, .kit-build p.note { font-size: 1rem; line-height: 1.6; color: rgba(248,238,215,.74); margin: .9rem 0 0; }
+    .kit p.note strong, .kit-build p.note strong { color: #F8EED7; font-weight: 400; }
+    .kit figure { margin: 0; }
+    .kit figcaption { font-size: .875rem; color: rgba(248,238,215,.74); margin-top: .45rem; }
+    .kit-logos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .kit-logos .tile { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; }
+    .kit-logos .tile.dark { background: #3B2E33; box-shadow: inset 0 0 0 1px rgba(248,238,215,.22); }
+    .kit-logos .tile.light { background: #F8EED7; }
+    .kit-logos img { width: 52%; height: auto; }
+    .kit-wm { display: block; font-family: 'Gluten', cursive; font-weight: 900; font-size: 2.6rem; line-height: 1; margin-top: 1rem; }
+    .kit-sws { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
+    .kit-sw { font-size: .8125rem; line-height: 1.4; color: rgba(248,238,215,.74); }
+    .kit-sw span { display: block; aspect-ratio: 1; margin-bottom: .45rem; box-shadow: inset 0 0 0 1px rgba(248,238,215,.22); }
+    .kit-sw b { display: block; font-weight: 400; color: #F8EED7; font-size: .875rem; }
+    .kit-alata { display: flex; align-items: center; gap: 1.25rem; font-family: 'Alata', var(--font-body); }
+    .kit-alata .big { font-size: 5.5rem; line-height: .9; }
+    .kit-alata .abc { font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .kit-gluten { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1.75rem; margin-top: 1.25rem; }
+    .kit-gluten div { display: flex; flex-direction: column; font-size: .8125rem; color: rgba(248,238,215,.74); }
+    .kit-gluten span { font-family: 'Gluten', cursive; color: #F8EED7; line-height: 1.2; margin-bottom: .3rem; }
+    .kit-voice { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+    .kit-voice div { font-size: .9375rem; line-height: 1.5; color: rgba(248,238,215,.74); }
+    .kit-voice b { display: block; font-weight: 400; font-size: 1.1875rem; color: #F8EED7; margin-bottom: .3rem; }
+    /* Each icon row spreads edge to edge across its column */
+    .kit-icons { display: grid; grid-auto-flow: column; justify-content: space-between; align-items: center; gap: 1rem .5rem; margin-bottom: 1.25rem; }
+    .kit-icons.line img, .kit-icons.marks img { height: 24px; width: auto; }
+    .kit-icons.controls img { height: 34px; width: auto; }
+    .kit-quiz { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; }
+    .kit-quiz img { width: 100%; max-width: 56px; height: auto; justify-self: center; }
+    .kit-h { font-family: 'Alata', var(--font-body); font-weight: 400; font-size: 1.75rem; margin: 0; color: #F8EED7; }
+    .kit-drinks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem 1rem; margin-top: 1.75rem; }
+    .kit-drinks figure { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .kit-drinks img { width: 100%; max-width: 92px; height: auto; }
+    /* Build a drink: its three layers stacked, with the app's own option controls */
+    .kit-build { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 2.5rem; align-items: center; margin: 7rem 0 0; color: #F8EED7; }
+    .kit-build .stack { position: relative; aspect-ratio: 1; }
+    .kit-build .stack img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .25s ease; }
+    .kit-build .ctl { margin-top: 1rem; }
+    .kit-build .ctl > span { display: block; font-size: 1.1875rem; margin-bottom: .5rem; }
+    .kit-build .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(248,238,215,.35); }
+    .kit-build .seg button { font: inherit; font-size: .9375rem; background: transparent; color: #F8EED7; border: 0; border-left: 1px solid rgba(248,238,215,.35); border-radius: 0; padding: .7rem .5rem; cursor: pointer; }
+    .kit-build .seg button:first-child { border-left: 0; }
+    .kit-build .seg button[aria-pressed="true"] { background: #F8EED7; color: #3B2E33; }
+    @media (max-width: 760px) {
+      .kit, .kit-build { grid-template-columns: 1fr; gap: 3.5rem; }
+      .kit-build { gap: 2rem; margin-top: 4.5rem; }
+      .kit-build .stack { max-width: 260px; width: 100%; margin: 0 auto; }
+      .kit-sws { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .kit-voice { grid-template-columns: 1fr; }
+      .kit-drinks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .kit-quiz { gap: .5rem; }
+      .kit-icons.controls { grid-auto-flow: row; grid-template-columns: repeat(4, auto); }
+    }
+
+    /* Two ways to order today, merged into one with Bardo (built in bardo-workshop/paths-diagram.html) */
+    .paths { position: relative; margin: 1.75rem 0 2rem; padding: clamp(1.1rem, 3vw, 1.75rem); border: 1.5px solid var(--ink); display: grid; gap: .7rem; }
+    .paths-k { font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+    .phases .cells { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); column-gap: 1.4rem; }
+    .phases > span:first-child { display: none; }
+    .phase { font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); font-weight: 600; padding-bottom: .45rem; border-bottom: 2px solid var(--ink); }
+    .phase.before { border-bottom-style: dotted; }
+    .lane { position: relative; display: grid; gap: .5rem; }
+    .lane .who { font-size: .85rem; font-weight: 600; color: var(--ink); }
+    .lane ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 1.4rem; }
+    .lane li { position: relative; font-size: .8rem; line-height: 1.4; color: var(--ink); background: var(--sand); padding: .6rem .7rem; min-height: 2.6rem; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .lane li + li::before { content: ""; position: absolute; left: -1.15rem; top: 50%; width: .9rem; height: 8px; margin-top: -4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none'%3E%3Cpath d='M0 4h13M9.5 1l3.5 3-3.5 3' stroke='%2364606B' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .lane li.gap { visibility: hidden; }
+    .lane li.gap + li::before { display: none; }
+    .lane li.caused::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none'%3E%3Cpath d='M0 4h13M9.5 1l3.5 3-3.5 3' stroke='%23BC431A' stroke-width='1.6' stroke-linejoin='miter'/%3E%3C/svg%3E"); }
+    .lane li.pain { background: rgba(188,67,26,.12); }
+    .lane.one li { background: #68535C; color: #F8EED7; }
+    .nw { white-space: nowrap; }
+    /* Hover (or tap) a step for more detail */
+    .lane li.has-detail { cursor: help; }
+    .lane li.has-detail > span:first-child { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .lane li .detail { position: absolute; left: 0; top: calc(100% + 6px); width: 15rem; z-index: 5; background: #68535C; color: #F8EED7; font-size: .74rem; line-height: 1.45; padding: .6rem .75rem; text-align: left; opacity: 0; visibility: hidden; transform: translateY(-3px); transition: opacity .15s, transform .15s, visibility .15s; cursor: auto; }
+    .lane li:last-child .detail { left: auto; right: 0; }
+    .lane li.has-detail:hover .detail, .lane li.has-detail:focus .detail { opacity: 1; visibility: visible; transform: none; }
+    .lane li:hover, .lane li:focus { z-index: 4; }
+    .lane li:focus-visible { outline: 1.5px solid var(--primary); outline-offset: 2px; }
+    /* Dotted loop from Reorder back to Send it to the bar (drawn by the script at the end of the page) */
+    .lane.has-loop { padding-bottom: 1.9rem; }
+    .loop-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+    .loop-svg path { fill: none; stroke: var(--primary); stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .loop-svg path.line { stroke-dasharray: 0 5; stroke-width: 2; stroke-linecap: round; }
+    .paths-merge { height: 1.6rem; margin: .2rem 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='26' fill='none'%3E%3Cpath d='M6 1v23M2 20l4 4 4-4' stroke='%2364606B' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / auto 100% no-repeat; }
+    .paths figcaption { display: flex; align-items: center; gap: .5rem; font-size: .72rem; color: var(--soft); margin-top: .3rem; }
+    .pain-key { width: 14px; height: 14px; background: rgba(188,67,26,.12); flex: none; }
+    /* Phones: one step per row; tapping a step opens its detail full screen */
+    @media (max-width: 720px) {
+      .phases, .lane li.gap, .loop-svg { display: none; }
+      .lane.has-loop { padding-bottom: 0; }
+      .lane ol { grid-template-columns: 1fr; gap: .4rem; }
+      .lane li + li::before { display: none; }
+      .lane li { flex-direction: column; justify-content: center; }
+      .lane li.has-detail { cursor: pointer; }
+      .lane li .detail { display: none; }
+      .lane li.before-step::before { content: "Before the bar"; display: block; position: static; width: auto; height: auto; margin: 0 0 .2rem; background: none; font-size: .55rem; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+    }
+    .step-sheet { position: fixed; inset: 0; z-index: 1000; background: #68535C; color: #F8EED7; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5rem 2rem 3rem; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+    .step-sheet.open { opacity: 1; visibility: visible; }
+    .step-sheet .back { position: absolute; top: calc(1rem + env(safe-area-inset-top)); left: 1rem; display: flex; align-items: center; gap: .4rem; background: none; border: 0; color: inherit; font: inherit; font-size: .85rem; padding: .6rem; cursor: pointer; }
+    .step-sheet .back svg { width: 20px; height: 20px; }
+    .step-sheet .who { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; opacity: .75; margin: 0 0 .9rem; }
+    .step-sheet h4 { font-family: var(--font-body); font-size: 1.6rem; font-weight: 600; line-height: 1.2; margin: 0 0 1rem; color: inherit; }
+    .step-sheet p { font-size: 1.05rem; line-height: 1.6; max-width: 22rem; margin: 0; }
+    .step-sheet .tag { display: inline-block; margin-top: 1.4rem; font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; padding: .35rem .6rem; border: 1px solid rgba(248,238,215,.5); }
+
+    /* What each group gets */
+    .gets { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 4vw, 3rem); margin: 1.5rem 0 2rem; }
+    .gets .k { display: block; font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); padding-bottom: .6rem; margin-bottom: .6rem; border-bottom: 1px solid var(--ink); }
+    @media (max-width: 720px) { .gets { grid-template-columns: 1fr; } }
+
+    /* The reframe: a "how might we" question */
+    /* The reframe: the first question is struck through as it scrolls into view, then the line fades */
+    @property --sc { syntax: '<color>'; inherits: true; initial-value: transparent; }
+    .hmw { margin: 2rem 0; padding: clamp(1.25rem, 3vw, 1.75rem); background: rgba(104,83,92,.12); }
+    .hmw .k { display: block; font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); margin-bottom: .9rem; }
+    .hmw .hmw-from { margin: 0 0 .9rem !important; font-size: .95rem !important; line-height: 1.6 !important; color: var(--soft) !important; }
+    .hmw .hmw-to { margin: 0 !important; font-size: clamp(1.15rem, 2.2vw, 1.45rem) !important; line-height: 1.45 !important; font-weight: 600; color: var(--ink) !important; }
+    .hmw .old { --sc: #BC431A; background-image: linear-gradient(var(--sc), var(--sc)); background-repeat: no-repeat; background-position: 0 58%; background-size: 0% 1.5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .8s cubic-bezier(.6,0,.2,1), opacity .6s 1s, --sc .6s 1.4s; }
+    .hmw.in .old { background-size: 100% 1.5px; --sc: transparent; opacity: .45; }
+    @media (prefers-reduced-motion: reduce) { .hmw .old { transition: none; } }
+    .ov-pairs-head, .ov-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.25rem, 4vw, 3.5rem); }
+    .ov-pairs-head { padding-bottom: .7rem; border-bottom: 2px solid var(--ink); }
+    .ov-pairs-head span { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+    .ov-pair { padding: 1rem 0; border-bottom: 1px solid var(--beige); align-items: baseline; }
+    .ov-pair p { margin: 0 !important; }
+    .ov-pair .pb { font-size: 1.02rem !important; line-height: 1.55 !important; color: var(--ink) !important; }
+    .ov-pair .an { font-size: .95rem !important; line-height: 1.7 !important; }
+    .ov-pair .an strong { color: var(--ink); }
+
+    @media (max-width: 720px) {
+      .ov-pairs-head { display: none; }
+      .ov-pairs { border-top: 2px solid var(--ink); }
+      .ov-pair { grid-template-columns: 1fr; gap: .45rem; }
+    }
+
+    /* Positioning statement */
+    .positioning { display: grid; grid-template-columns: 110px 1fr; border-top: 1px solid var(--beige); margin: 1.25rem 0 2rem; }
+    .positioning dt, .positioning dd { padding: .7rem 0; border-bottom: 1px solid var(--beige); margin: 0; }
+    .positioning dt { font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); padding-top: .95rem; }
+    .positioning dd { font-size: .9rem; color: var(--ink); line-height: 1.65; }
+
+    /* Three-up attribute cards */
+    .attr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .attr { border: 1.5px solid var(--ink); border-radius: 2px; padding: 1.1rem 1.2rem; }
+    .attr h4 { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; color: var(--ink); margin: 0 0 .25rem; }
+    .attr .force { font-size: .55rem; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); display: block; margin-bottom: .6rem; }
+    .attr p { font-size: .82rem !important; line-height: 1.7 !important; margin: 0 !important; }
+    @media (max-width: 720px) { .attr-grid { grid-template-columns: 1fr; } }
+
+    /* Core flows slider */
+    .flow-slider { margin: 1.5rem 0 0; }
+    /* Tabs stay pinned under the nav while you scroll through a flow */
+    .flow-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin-bottom: 1.25rem; position: sticky; top: 76px; z-index: 5; background: var(--cream); padding: .4rem 0; }
+    .flow-tab {
+      text-align: left; font: inherit; cursor: pointer;
+      background: var(--sand); border: none;
+      padding: .85rem 1rem; color: var(--soft);
+      display: flex; align-items: baseline; gap: .6rem;
+      transition: background .25s;
+    }
+    .flow-tab:hover { background: var(--beige); }
+    .flow-tab[aria-selected="true"] { background: var(--ink); }
+    .flow-tab .n { font-size: .58rem; letter-spacing: .2em; color: var(--primary); }
+    .flow-tab strong { font-weight: 400; font-family: var(--font-display); font-size: 1.1rem; color: var(--ink); line-height: 1.3; }
+    .flow-tab .d { display: none; }
+    .flow-tab[aria-selected="true"] .n,
+    .flow-tab[aria-selected="true"] strong,
+    .flow-tab[aria-selected="true"] .d { color: var(--cream); }
+    .flow-tab:focus-visible, .flow-arrow:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .flow-viewport { overflow: hidden; transition: height .45s ease; touch-action: pan-y; }
+    .flow-track { display: flex; align-items: flex-start; transition: transform .55s cubic-bezier(.65,0,.35,1); }
+    .flow-slide { flex: 0 0 100%; min-width: 0; }
+    .flow-slide h3 { margin-top: 0 !important; }
+    .flow-stage { position: relative; }
+    /* Arrows sit either side of the screenshots and stay put; the script sets --ay from the first flow's screenshots */
+    .flow-controls { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    .flow-arrow {
+      position: absolute; top: var(--ay, 50%); transform: translateY(-50%); pointer-events: auto;
+      width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--cream); border: 1px solid var(--ink); border-radius: 0; color: var(--ink); cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .flow-arrow[data-dir="-1"] { left: 0; }
+    .flow-arrow[data-dir="1"] { right: 0; }
+    /* Inset the screenshots so the arrows fit beside them inside the column */
+    .flow-slide .screens { padding: 0 56px; }
+    @media (max-width: 720px) {
+      .flow-arrow { width: 32px; height: 32px; }
+      .flow-slide .screens { padding: 0 42px; }
+    }
+    .flow-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .flow-arrow:hover { background: var(--ink); color: var(--cream); }
+    @media (prefers-reduced-motion: reduce) { .flow-track, .flow-viewport { transition: none; } }
+    @media (max-width: 720px) {
+      .flow-tab { padding: .75rem .6rem; }
+      .flow-tab .n { display: none; }
+      .flow-tab strong { font-size: .95rem; }
+    }
+
+    /* Decision log: options explored → chosen */
+    .decision { border: 1.5px solid var(--ink); border-radius: 2px; margin: 1.5rem 0; overflow: hidden; }
+    .decision-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .9rem 1.2rem; background: var(--ink); color: var(--cream); }
+    .decision-head h4 { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; margin: 0; color: var(--cream); }
+    .decision-head span { font-size: .55rem; letter-spacing: .2em; text-transform: uppercase; opacity: .8; white-space: nowrap; }
+    .decision-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 200px); gap: 1.5rem; padding: 1.2rem; align-items: start; }
+    .decision-body.no-media { grid-template-columns: 1fr; }
+    .decision ol { list-style: none; margin: 0 0 1rem; padding: 0; }
+    .decision ol li { display: grid; grid-template-columns: 26px 1fr; gap: .5rem; padding: .45rem 0; border-bottom: 1px solid rgba(203,192,187,.5); font-size: .82rem; color: var(--soft); line-height: 1.55; }
+    .decision ol li:last-child { border-bottom: none; }
+    .decision ol li b { font-weight: 400; color: var(--primary); font-size: .7rem; letter-spacing: .1em; padding-top: .1rem; }
+    .decision ol li.chosen { color: var(--ink); background: var(--sand); margin: 0 -.5rem; padding-left: .5rem; padding-right: .5rem; }
+    .decision ol li.chosen b::after { content: ""; }
+    .decision ol li.chosen em { font-style: normal; font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; background: var(--ink); color: var(--cream); padding: .15rem .45rem; border-radius: 99px; margin-left: .4rem; white-space: nowrap; }
+    .decision .why { font-size: .85rem !important; color: var(--ink) !important; margin: 0 !important; line-height: 1.75 !important; }
+    .decision .why::before { content: "Why: "; font-size: .55rem; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+    .decision-media img { width: 100%; height: auto; display: block; border: 2px solid var(--ink); border-radius: 0; }
+    .decision-media.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    @media (max-width: 720px) { .decision-body { grid-template-columns: 1fr; } .decision-media { max-width: 220px; } }
+
+    /* Brand: palette */
+    .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin: 1.25rem 0 .75rem; }
+    .swatch { aspect-ratio: 1 / 1.15; padding: .7rem; display: flex; flex-direction: column; justify-content: flex-end; font-size: .62rem; line-height: 1.45; letter-spacing: .06em; }
+    .swatch b { font-weight: 400; display: block; font-size: .72rem; }
+    @media (max-width: 720px) { .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    /* Brand: art strips on plum */
+    .plum-panel { background: #3B2E33; border: 2px solid var(--ink); border-radius: 2px; padding: clamp(1rem, 3vw, 2rem); margin: 1.25rem 0 .5rem; }
+    .art-row { display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: clamp(.5rem, 1.5vw, 1rem); align-items: center; }
+    .art-row img { width: 100%; height: auto; display: block; }
+    .art-row.icons { --n: 10; }
+    .art-row.icons img { background: #68535C; border-radius: 4px; padding: 12%; }
+    @media (max-width: 720px) { .art-row { --n: 4; } .art-row.icons { --n: 5; } }
+    .type-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; }
+    .type-pair img { width: 100%; height: auto; display: block; }
+    .type-pair p { color: #F8EED7 !important; opacity: .8; font-size: .78rem !important; margin: .75rem 0 0 !important; line-height: 1.6 !important; }
+
+    /* Voice examples */
+    .voice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0 2rem; }
+    .voice div { border-top: 2px solid var(--primary); padding-top: .8rem; }
+    .voice h4 { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; color: var(--ink); margin: 0 0 .35rem; }
+    .voice p { font-size: .82rem !important; line-height: 1.7 !important; margin: 0 !important; }
+    @media (max-width: 720px) { .voice { grid-template-columns: 1fr; } }
+
+    /* Signature moments */
+    .moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .moments figure { margin: 0; }
+    .moments img { width: 100%; height: auto; display: block; border: 2px solid var(--ink); border-radius: 2px; }
+    .moments h4 { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; color: var(--ink); margin: .8rem 0 .25rem; }
+    .moments p { font-size: .8rem !important; line-height: 1.65 !important; margin: 0 !important; }
+    @media (max-width: 720px) { .moments { grid-template-columns: 1fr; } }
+
+    /* Opens the live prototype: a text link, so it reads differently from the download buttons */
+    .proto-link {
+      display: inline-flex; align-items: center; gap: .45rem; margin-top: 1.75rem;
+      font-size: 1rem; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px;
+      text-underline-offset: 5px; transition: text-decoration-thickness .2s;
+    }
+    /* Same arrow as the About card, flipped: it points right and tilts up on hover */
+    .proto-link svg { flex: none; transition: transform .35s ease; }
+    .proto-link:hover { text-decoration-thickness: 2px; }
+    .proto-link:hover svg, .proto-link:focus-visible svg { transform: rotate(-45deg); }
+    /* ── Jump to the brand system (not on the page for now; markup is class="jump-e"): the bunny opens into the palette on hover ── */
+    .jump-e {
+      display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink);
+      border: 1.5px solid var(--ink); border-radius: 99px; padding: .35rem 1.2rem .35rem .35rem;
+      font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; transition: background .25s;
+    }
+    .jump-e:hover { background: var(--sand); }
+    .jump-e .mark { position: relative; display: inline-flex; align-items: center; height: 40px; }
+    .jump-e .bunny { position: relative; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: #3B2E33; display: grid; place-items: center; flex: none; }
+    .jump-e .bunny img { width: 30px; height: auto; transition: transform .6s cubic-bezier(.65,0,.35,1); }
+    .jump-e:hover .bunny img { transform: rotate(-360deg); }
+    /* Dots sit behind the bunny with no width, then fan out to the right */
+    .jump-e .dots { order: 2; display: inline-flex; align-items: center; max-width: 0; margin-left: 0; transition: max-width .5s cubic-bezier(.65,0,.35,1), margin .5s cubic-bezier(.65,0,.35,1); }
+    .jump-e .dots i {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--cream); flex: none;
+      box-shadow: 0 0 0 1px rgba(85,80,92,.35);
+      margin-left: -20px; opacity: 0; transform: scale(.4);
+      transition: margin .5s cubic-bezier(.65,0,.35,1), opacity .3s ease, transform .5s cubic-bezier(.65,0,.35,1);
+    }
+    .jump-e:hover .dots { max-width: 140px; margin-left: .4rem; }
+    .jump-e:hover .dots i { margin-left: -4px; opacity: 1; transform: none; }
+    .jump-e:hover .dots i:first-child { margin-left: 0; }
+    .jump-e .dots i:nth-child(2) { transition-delay: .03s; }
+    .jump-e .dots i:nth-child(3) { transition-delay: .06s; }
+    .jump-e .dots i:nth-child(4) { transition-delay: .09s; }
+    .jump-e .dots i:nth-child(5) { transition-delay: .12s; }
+    .jump-e .dots i:nth-child(6) { transition-delay: .15s; }
+
+    @media (prefers-reduced-motion: reduce) { .jump-e, .jump-e * { transition: none !important; } }
+    /* Sections land below the fixed nav when jumped to */
+    .proj-section { scroll-margin-top: 100px; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WCTJX9RR"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <nav>
+    <a href="/" class="nav-logo"><svg class="nav-logo-img" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120.62 178.68" aria-label="Sophie Luu">
+  <defs><style>.cls-1{fill:none;stroke:var(--primary);stroke-miterlimit:10;stroke-width:10px}.cls-2{fill:var(--primary);stroke:var(--primary);stroke-miterlimit:10}</style></defs>
+  <path class="cls-2" d="M79.42,43.28c1.99-.85,3.97-1.7,5.96-2.54-.65-2.2-1.5-3.84-2.13-4.9-3.53-5.95-8.98-8.43-10.79-9.16-.32-.13-1.85-.8-3.99-1.19-1.96-.36-4.38-.62-7.13-.54-1.86.05-3.54.25-5.01.5-1.62.26-3.83.79-6.25,1.94-2.13,1.01-3.76,2.19-4.93,3.17-.8.7-1.76,1.68-2.65,3-1.34,2-1.95,3.92-2.24,5.21-.1.43-.46,2.1-.39,4.34.05,1.34.23,5.32,2.87,9.24,1.16,1.74,2.32,2.87,3.24,3.59,1.39,1.09,3.56,2.69,6.38,4.39,2.36,1.43,2.04,1.03,7.37,3.96,4.17,2.29,7.89,4.46,9.18,5.22.48.28.88.52,1.16.68,0,0,1.82,1.17,3.24,2.69,1.27,1.37,3.78,4.06,3.79,7.98,0,4.2-2.88,7.01-3.62,7.68-2.3,2.09-4.97,2.62-6.86,3-1.92.39-3.45.38-4.01.33-1.39-.13-3.12-.41-5.03-1.01-1.73-.54-3.18-1.21-4.33-1.83-1.81-1.13-3.04-2.33-3.82-3.22-1.43-1.61-2.26-3.17-3.31-5.12-.67-1.24-1.16-2.31-1.5-3.07-2.02.83-4.05,1.67-6.07,2.5l.06,68.17,45.87-.17.03-4.66-34.48.14-.07-50.04c.92.46,2,.93,3.24,1.34,1.62.54,3.1.83,4.35,1,1.72.21,3.72.34,5.95.29,2.22-.05,4.2-.28,5.9-.57,1.63-.32,3.6-.84,5.73-1.73,1.67-.69,3.09-1.46,4.27-2.19,1.25-.9,3.02-2.4,4.55-4.69,1.04-1.56,1.69-3.05,2.09-4.22.56-1.62.69-2.93.79-3.8.17-1.56.35-3.16-.07-5.15-.42-1.95-1.21-3.28-2.01-4.64-.51-.87-1.33-2.51-3.01-3.97-3.39-2.94-5.9-4.55-7.48-5.44-.55-.31-1.94-1.07-3.35-1.83-1.56-.83-2.85-1.51-3.74-1.97-1.79-.82-3.66-1.77-5.59-2.86-3.25-1.83-6.08-3.73-8.52-5.57-1.64-1.24-2.14-2.09-2.48-2.55-.63-.88-2.13-3.03-2.08-5.97.02-1.37.35-2.41.51-2.77.34-.79.94-1.92,1.97-3.04,1.87-2.03,4.03-2.77,5.34-3.21,4.87-1.61,9.21-.37,10.51.02,4.61,1.38,7.37,4.17,8.24,5.1,2.92,3.15,3.97,6.5,4.36,8.11Z"/>
+  <path class="cls-1" d="M83.3,8.03c12.15,4.72,29.02,16.2,30.37,31.72.67,13.5-12.15,17.54-12.15,34.41,0,12.82,8.1,16.2,12.15,29.69,5.4,18.89,0,47.91-20.92,62.08-22.94,15.52-51.96,3.37-58.03.67-8.77-4.05-24.29-10.8-27.67-24.29-4.05-15.52,13.5-22.94,12.82-43.86-.67-17.54-13.5-19.57-14.85-37.79-.67-18.89,13.5-36.44,26.32-45.21,3.37-1.35,26.32-16.87,51.96-7.42Z"/>
+</svg></a>
+    <ul class="nav-links">
+      <li><a href="/#about">About</a></li>
+      <li><a href="/portfolio" class="active">Portfolio</a></li>
+      <li><a href="/experience">Experience</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-dropdown" id="nav-dropdown"></div>
+
+  <!-- Project Hero -->
+  <header class="project-hero">
+    <a href="/portfolio" class="project-back">
+      <svg width="12" height="10" viewBox="0 0 14 10" fill="none"><path d="M13 5H1M6 1L1 5l5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Portfolio
+    </a>
+    <h1 class="project-title">Bardo</h1>
+    <p class="project-subtitle">Bar Ordering App &amp; Brand System</p>
+    <div class="project-meta">
+      <div class="meta-col">
+        <span class="meta-key">Year</span>
+        <span class="meta-val">2026</span>
+      </div>
+      <div class="meta-col">
+        <span class="meta-key">Scope</span>
+        <span class="meta-val">Product Design, Interaction Design, Brand Identity, Prototyping</span>
+        <span class="meta-val" style="margin-top:0.6rem;font-size:0.8rem;line-height:1.6;color:var(--soft);">I defined the positioning and brand attributes, designed the ordering flows, built a clickable high-fidelity prototype, and created the visual system: logo, color, type, voice, illustrations, icons and components.</span>
+      </div>
+      <div class="meta-col">
+        <span class="meta-key">Context</span>
+        <span class="meta-val">One part of a team system, alongside bartender training and a game</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Timeline nav -->
+  <aside class="timeline-nav" aria-label="Project sections">
+    <div class="timeline-track">
+      <a class="tl-dot active" href="#overview"  data-label="Overview"></a>
+      <a class="tl-dot"        href="#framing"   data-label="Framing"></a>
+      <a class="tl-dot"        href="#flows"     data-label="Core Flows"></a>
+      <a class="tl-dot"        href="#system"    data-label="Brand Kit"></a>
+      <a class="tl-dot"        href="#details"   data-label="Details"></a>
+      <a class="tl-dot"        href="#assets"     data-label="Assets"></a>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="project-content">
+
+    <!-- Overview -->
+    <section id="overview" class="proj-section">
+      <p class="proj-label">Overview</p>
+
+      <div class="ov-text">
+        <p>Bardo is a bar ordering app for groups where some people are drinking and some aren't. The share of U.S. adults who drink is at a record low, and young adults now drink less than older ones (<a href="https://news.gallup.com/poll/693362/drinking-rate-new-low-alcohol-concerns-surge.aspx" target="_blank" rel="noopener">Gallup, 2025</a>), yet ordering at a bar still works as if everyone is drinking. Ordering still means shouting over the music, waiting to be noticed, and, if you're not drinking, explaining what's in your glass. Zero-proof drinks are often an afterthought, tucked into a separate list.</p>
+        <p>Bardo moves the order to your phone, so you can find a drink, send it to the bar, pick it up and order the next round without leaving the table. Spirited and zero-proof drinks sit on the same menu and look the same on screen, and what you ordered stays between you and the bar.</p>
+      </div>
+
+      <div class="bh-grid">
+        <a class="bh-kit" href="#system">
+          <div class="bh-slides" aria-hidden="true">
+            <div class="bh-slide s3">
+              <span class="k">Iconography</span>
+              <div class="bh-icons">
+                <img src="../assets/projects/bardo/quiz-sour.png" alt=""><img src="../assets/projects/bardo/quiz-sweet.png" alt=""><img src="../assets/projects/bardo/quiz-bitter.png" alt=""><img src="../assets/projects/bardo/quiz-herbal.png" alt=""><img src="../assets/projects/bardo/quiz-surprise-me.png" alt="">
+              </div>
+            </div>
+            <div class="bh-slide s2">
+              <span class="k">Color</span>
+              <div class="bh-swatches"><i style="background:#68535C"></i><i style="background:#7A6570"></i><i style="background:#BC431A"></i><i style="background:#F8EED7"></i></div>
+            </div>
+            <div class="bh-slide s1">
+              <span class="k">Logo</span>
+              <span class="h">The bunny and the wordmark</span>
+              <div class="bh-logo-row">
+                <figure><span class="tile plum"><img src="../assets/projects/bardo/logo.png" alt=""></span><figcaption>On the app background</figcaption></figure>
+                <figure><span class="tile cream"><img src="../assets/projects/bardo/logo.png" alt=""></span><figcaption>On cream</figcaption></figure>
+                <div class="bh-wm">
+                  <img src="../assets/projects/bardo/wordmark.png" alt="">
+                  <span class="t">Wordmark</span>
+                  <span class="d">&ldquo;Bardo&rdquo; in Gluten Black, cream on plum. Used on its own or next to the bunny.</span>
+                  <span class="t">Using the logo</span>
+                  <span class="d">Keep clear space around it at least the width of the lime slice.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="bh-title">Brand kit</span>
+          <span class="bh-sub">Logo, color, type, illustration and icons</span>
+        </a>
+
+        <a class="bh-app" href="https://sophietluu.github.io/bardo-app" target="_blank" rel="noopener">
+          <img class="bh-phone" src="../assets/projects/bardo/screen-menu.png" alt="Bardo menu screen">
+          <span class="bh-title">App prototype</span>
+          <span class="bh-sub">Clickable, on your phone</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Framing -->
+    <section id="framing" class="proj-section">
+      <p class="proj-label">Framing the Problem</p>
+
+      <h3>Who it's for</h3>
+      <p>Our team studied sober curious professionals who struggle to socialize in alcohol-centered settings. In interviews, the biggest deterrent was being asked why someone wasn't drinking. Peers usually ask out of curiosity, not judgment or pressure. But sober curious people are still exploring sobriety and often aren't sure of their own reasons yet, so answering can feel like committing to a reason they haven't settled on for themselves, let alone one they're ready to share. Zero-proof options vary from bar to bar and often have to be requested by name, and some participants looked up the menu ahead of time just to avoid asking.</p>
+
+      <figure class="paths" style="--cols: 5" aria-label="Today, drinkers and sober curious customers order in two different ways. With Bardo, everyone follows the same four steps.">
+        <div class="phases" aria-hidden="true"><span></span><div class="cells"><span class="phase before" style="grid-column: span 1">Before the bar</span><span class="phase" style="grid-column: span 4">At the bar</span></div></div>
+        <span class="paths-k">Today</span>
+        <div class="lane">
+          <span class="who">Drinkers</span>
+          <ol><li class="gap" aria-hidden="true"></li><li>Go to the counter</li><li class="has-detail" tabindex="0"><span>Wait to be noticed</span><span class="detail">Shout over the music and wait for the bartender's attention.</span></li><li>Order</li><li>Back to the table</li></ol>
+        </div>
+        <div class="lane">
+          <span class="who">Sober curious</span>
+          <ol><li class="pain has-detail before-step" tabindex="0"><span>Check the menu</span><span class="detail">Look up the bar's menu ahead of time, since not every bar has a drink without alcohol besides soda or water.</span></li><li>Go to the counter</li><li class="pain has-detail" tabindex="0"><span>Ask for <span class="nw">zero-proof</span></span><span class="detail"><span class="nw">Zero-proof</span> options aren't always on the menu, vary from bar to bar, and often have to be requested by name.</span></li><li class="pain caused has-detail" tabindex="0"><span>Explain why</span><span class="detail">Asking the bartender for a <span class="nw">zero-proof</span> option draws attention, and often leads to being asked why you're not drinking.</span></li><li>Back to the table</li></ol>
+        </div>
+        <span class="paths-merge" aria-hidden="true"></span>
+        <span class="paths-k">With Bardo</span>
+        <div class="lane one has-loop" data-loop="1">
+          <span class="who">Everyone</span>
+          <ol><li class="gap" aria-hidden="true"></li><li class="has-detail" tabindex="0"><span>Find a drink</span><span class="detail">Spirited and <span class="nw">zero-proof</span> drinks sit on the same menu and look the same on screen.</span></li><li class="has-detail" tabindex="0"><span>Send it to the bar</span><span class="detail">The order goes from your phone to the bar. No shouting, no waiting to be noticed.</span></li><li class="has-detail" tabindex="0"><span>Pick it up</span><span class="detail">A live tracker shows when your drink is ready.</span></li><li class="has-detail" tabindex="0"><span>Reorder</span><span class="detail">Reorder in a tap without leaving the table. Friends can cover the tab with a QR code.</span></li></ol>
+        </div>
+        <figcaption><i class="pain-key"></i> Pain points</figcaption>
+      </figure>
+
+      <p>Merging the two experiences into one is the core idea, but it only works if everyone uses it. If only sober curious customers order through Bardo, opening the app becomes the signal it was meant to hide. Sober curious customers already have a strong reason to switch; drinkers have almost none. So Bardo had to give each group its own reason to adopt Bardo.</p>
+
+      <div class="gets">
+        <div>
+          <span class="k">For the sober curious</span>
+          <ul class="proj-list">
+            <li>Menu visibility with every drink, so there's nothing to ask about</li>
+            <li>The same ordering steps for any drink, and no one to explain it to</li>
+            <li>Every drink looks the same on screen, and friends covering the tab see prices, not drinks</li>
+          </ul>
+        </div>
+        <div>
+          <span class="k">For drinkers</span>
+          <ul class="proj-list">
+            <li>Order and reorder without leaving the table</li>
+            <li>A live tracker instead of waiting to be noticed</li>
+            <li>Friends cover the tab with a QR code, with no end-of-night Venmo math</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hmw">
+        <span class="k">Reframing</span>
+        <p class="hmw-from"><span class="old">How might we make ordering easier for sober curious customers?</span></p>
+        <p class="hmw-to">How might we make ordering on an app appealing enough that drinkers and non-drinkers alike break the habit of ordering at the counter?</p>
+      </div>
+
+      <h3>Positioning</h3>
+      <p>I used Geoffrey Moore's positioning template to define who Bardo is for, what it replaces, and how it's different.</p>
+
+      <dl class="positioning">
+        <dt>For</dt><dd>groups of friends and coworkers going out for drinks, some drinking and some not,</dd>
+        <dt>Bardo is</dt><dd>a bar ordering app</dd>
+        <dt>That</dt><dd>lets everyone order, reorder, and split the tab from the table.</dd>
+        <dt>Unlike</dt><dd>waiting at a crowded bar or scanning a venue's generic QR menu,</dd>
+        <dt>Bardo</dt><dd>makes every order look the same, so nobody has to explain what's in their glass.</dd>
+      </dl>
+
+      <h3>Brand attributes</h3>
+      <p>I chose each attribute using the <strong>Forces of Progress</strong>, a framework for what pulls people toward a new product and what worries hold them back. Every attribute had to either pull people toward Bardo or ease their worries about trying it. That gave me a way to check each screen, and it shaped what I tested for in user testing.</p>
+
+      <div class="attr-grid">
+        <div class="attr">
+          <h4>Playful</h4>
+          <span class="force">Raises pull</span>
+          <p>Small moments of delight, like a bunny that spins by the Menu title and opens a quiz, make ordering fun and leave something to discover.</p>
+        </div>
+        <div class="attr">
+          <h4>Clean</h4>
+          <span class="force">Lowers anxiety</span>
+          <p>Every drink is drawn the same way, from above, so you know what you'll get without being overwhelmed, and spirited and zero-proof drinks look alike.</p>
+        </div>
+        <div class="attr">
+          <h4>Effortless</h4>
+          <span class="force">Raises pull</span>
+          <p>As few taps as possible, so ordering takes little screen time or thought and you can get back to your friends.</p>
+        </div>
+      </div>
+
+      <h3>Design constraints</h3>
+      <ul class="proj-list">
+        <li><strong>Dim, loud room</strong>: low-glare colors, large type, and one obvious action per screen</li>
+        <li><strong>Private by default</strong>: notifications never name the drink, and friends covering your tab see prices, not drinks</li>
+        <li><strong>No dead ends</strong>: if search finds nothing, you can type what you want in the app, and the bar checks whether they can make it</li>
+      </ul>
+    </section>
+
+    <!-- Flows -->
+    <section id="flows" class="proj-section">
+      <p class="proj-label">Core Flows</p>
+      <p>I mapped the night out as four moments and designed each as its own flow, keeping the menu as home base so tracking and reordering never take you away from it.</p>
+
+      <div class="flow-slider" data-slider>
+        <div class="flow-tabs" role="tablist" aria-label="Core flows">
+          <button class="flow-tab" role="tab" id="flow-tab-0" aria-controls="flow-0" aria-selected="true" tabindex="0"><span class="n">1</span><strong>Find</strong><span class="d">Search, filter, take a three-question quiz, or describe it in your own words</span></button>
+          <button class="flow-tab" role="tab" id="flow-tab-1" aria-controls="flow-1" aria-selected="false" tabindex="-1"><span class="n">2</span><strong>Send</strong><span class="d">Add, review, send to bar; your name is asked once, on the first order</span></button>
+          <button class="flow-tab" role="tab" id="flow-tab-2" aria-controls="flow-2" aria-selected="false" tabindex="-1"><span class="n">3</span><strong>Pick up</strong><span class="d">Live tracker to Ready, then slide to confirm it's in your hand</span></button>
+          <button class="flow-tab" role="tab" id="flow-tab-3" aria-controls="flow-3" aria-selected="false" tabindex="-1"><span class="n">4</span><strong>Reorder</strong><span class="d">Reorder one drink or several from your tab, with changes</span></button>
+        </div>
+        <div class="flow-stage">
+        <div class="flow-controls">
+          <button class="flow-arrow" data-dir="-1" aria-label="Previous flow"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M15 5H1M6 1L1 5l5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="flow-count" aria-live="polite">1 / 4</span>
+          <button class="flow-arrow" data-dir="1" aria-label="Next flow"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="flow-viewport">
+          <div class="flow-track">
+            <div class="flow-slide" role="tabpanel" id="flow-0" aria-labelledby="flow-tab-0">
+              <h3>Finding a drink</h3>
+            <p>People arrive at a menu with very different levels of certainty, so I designed four paths in. Search matches names, ingredients and spirits. The filters read <em>Full menu / Spirited / Zero-proof</em>, never "non-alcoholic," so zero-proof is a peer, not an exception. Undecided people can answer three picture questions. And anyone who knows exactly what they want can type it; the bar checks the recipe against what's behind the bar tonight.</p>
+            <div class="screens" style="--n:4">
+              <figure><img src="../assets/projects/bardo/screen-search.png" alt="Search and filters on the menu"><figcaption>Search by drink or ingredient</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-drink.png" alt="Drink page"><figcaption>The picture matches your choices</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-tell.png" alt="Tell the bartender in your own words"><figcaption>Or say it in your own words</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-quiz.png" alt="Help me pick quiz"><figcaption>Three-question quiz</figcaption></figure>
+            </div>
+            <p>On the drink page, the spirit is just another choice, like ice. Making the spirit an option rather than a category is what lets one menu serve the whole table.</p>
+            </div>
+            <div class="flow-slide" role="tabpanel" id="flow-1" aria-labelledby="flow-tab-1" aria-hidden="true">
+              <h3>Sending the order</h3>
+            <p>I separated <em>adding</em> from <em>sending</em> so people can browse and add drinks without committing, then made sending one deliberate action. Asking for a name only on the first order keeps the flow short without losing what the bartender needs to call out.</p>
+            <div class="screens" style="--n:4">
+              <figure><img src="../assets/projects/bardo/screen-not-sent.png" alt="Not sent yet bar"><figcaption>Added, not sent yet</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-review.png" alt="Review cart"><figcaption>Review, then send to bar</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-name.png" alt="One last thing: your name"><figcaption>Name asked once</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-tracking.png" alt="Order tracker"><figcaption>Received, making, ready</figcaption></figure>
+            </div>
+            </div>
+            <div class="flow-slide" role="tabpanel" id="flow-2" aria-labelledby="flow-tab-2" aria-hidden="true">
+              <h3>Pickup and the tab</h3>
+            <p>Pickup ends with a slide, not a tap, so the bar knows the drink actually reached you. The tab doubles as a reorder list, and friends can scan your code to cover you, seeing only the price.</p>
+            <div class="screens" style="--n:4">
+              <figure><img src="../assets/projects/bardo/screen-pickup.png" alt="Slide once it's in your hand"><figcaption>Slide once it's in your hand</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-tab.png" alt="Your tab"><figcaption>Tap a past drink to order again</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-cover.png" alt="Friends cover your tab"><figcaption>Friends cover you, privately</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-menu-active.png" alt="Menu with active order"><figcaption>Tracking stays on the menu</figcaption></figure>
+            </div>
+            </div>
+            <div class="flow-slide" role="tabpanel" id="flow-3" aria-labelledby="flow-tab-3" aria-hidden="true">
+              <h3>Ordering again</h3>
+            <p>The next drink is where an app can beat the bar, so I gave reordering the most iteration. You can tweak a drink you've had ("less sweet," "no ice"), and reordering several drinks splits them into one card each, so two Margaritas can become two different Margaritas. Identical drinks merge back together when sent.</p>
+            <div class="screens" style="--n:4">
+              <figure><img src="../assets/projects/bardo/screen-reorder-one.png" alt="Any changes? for one drink"><figcaption>Adjust a drink you've had</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-reorder-round.png" alt="Reorder several drinks"><figcaption>Reorder several drinks; rust marks changes</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-reorder-confirm.png" alt="Reorder confirmation"><figcaption>Each drink confirms in a card</figcaption></figure>
+              <figure><img src="../assets/projects/bardo/screen-menu-end.png" alt="End of the menu"><figcaption>The menu ends with a nudge to the quiz</figcaption></figure>
+            </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand kit (built in bardo-workshop/brand-kit-layouts.html, option I) -->
+    <section id="system" class="proj-section">
+      <p class="proj-label">Brand kit</p>
+
+      <div class="kit">
+        <div>
+          <span class="kl">Logo</span>
+          <div class="kit-logos">
+            <figure><span class="tile dark"><img src="../assets/projects/bardo/logo.png" alt="Bardo bunny logo on plum" loading="lazy"></span><figcaption>On the app background</figcaption></figure>
+            <figure><span class="tile light"><img src="../assets/projects/bardo/logo.png" alt="Bardo bunny logo on cream" loading="lazy"></span><figcaption>On cream</figcaption></figure>
+          </div>
+          <span class="kit-wm">Bardo</span>
+          <p class="note">Traced from hand sketches, like every drink. The wordmark is Gluten Black, cream on plum. Clear space is the width of the lime slice; never recolored, stretched or outlined.</p>
+        </div>
+        <div>
+          <span class="kl">Color</span>
+          <div class="kit-sws">
+            <div class="kit-sw"><span style="background:#3B2E33"></span><b>Deep plum</b>#3B2E33<br>Screen background</div>
+            <div class="kit-sw"><span style="background:#68535C"></span><b>Bardo purple</b>#68535C<br>Cards and tiles</div>
+            <div class="kit-sw"><span style="background:#231A1E"></span><b>Night</b>#231A1E<br>Tab bar</div>
+            <div class="kit-sw"><span style="background:#F8EED7"></span><b>Cream</b>#F8EED7<br>Text</div>
+            <div class="kit-sw"><span style="background:#BC431A"></span><b>Rust</b>#BC431A<br>Actions only</div>
+            <div class="kit-sw"><span style="background:#AAA15F"></span><b>Lime</b>#AAA15F<br>From the logo</div>
+          </div>
+          <p class="note">Mostly plum so the screen doesn't glare in a dark bar; I tuned the values on a phone at low brightness. Cream is for text. <strong>Rust is saved for the one thing to tap</strong>, so every screen has a single, obvious next step.</p>
+        </div>
+        <div>
+          <span class="kl">Type</span>
+          <div class="kit-alata"><span class="big">Aa</span><span class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 $ &middot; &amp; ? !</span></div>
+          <div class="kit-gluten">
+            <div><span style="font-weight:900;font-size:2rem">Bardo</span>Black 900</div>
+            <div><span style="font-weight:600;font-size:1.7rem">Menu</span>SemiBold 600</div>
+            <div><span style="font-weight:400;font-size:1.15rem">Not all who wander are lost.</span>Regular 400</div>
+          </div>
+          <p class="note"><strong>Alata</strong> for everything in the app, in one weight. Hierarchy comes from size and color, never bold, and everything is in sentence case. <strong>Gluten</strong>, the logo's font, used sparingly: the wordmark, the Menu and Tab titles, and section headings. Never for buttons, prices or drink names.</p>
+        </div>
+        <div>
+          <span class="kl">Voice</span>
+          <div class="kit-voice">
+            <div><b>Every drink is equal</b>Zero-proof, never &ldquo;alcohol-free&rdquo; or &ldquo;non-alcoholic.&rdquo;</div>
+            <div><b>Private by default</b>&ldquo;Your order is ready,&rdquo; never the drink.</div>
+            <div><b>Clear and direct</b>Buttons say what they do: &ldquo;Send to bar.&rdquo;</div>
+            <div><b>Fewer words</b>&ldquo;One last thing. What should we call you?&rdquo; instead of a form label.</div>
+          </div>
+        </div>
+        <div>
+          <span class="kl">Interface</span>
+          <div class="kit-icons line">
+            <img src="../assets/projects/bardo/kit/ui/arrow-right.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/chevron-right.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/chevron-left.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/chevron-down.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/plus.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/minus.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/close.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/check.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/edit.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/reorder.svg" alt="" loading="lazy">
+          </div>
+          <div class="kit-icons marks">
+            <img src="../assets/projects/bardo/kit/ui/status-dot.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/timeline-done.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/timeline-current.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/timeline-upcoming.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/ready-alert.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/check-green.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/reorder-badge.svg" alt="" loading="lazy">
+          </div>
+          <div class="kit-icons controls">
+            <img src="../assets/projects/bardo/kit/ui/button-go.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/button-reorder.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/button-add.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/button-close.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/checkbox-off.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/checkbox-on.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/slider-thumb.svg" alt="" loading="lazy">
+            <img src="../assets/projects/bardo/kit/ui/stepper-pill.svg" alt="" loading="lazy">
+          </div>
+          <p class="note">Drawn in the same rounded line as the logo. Square corners on cards and buttons; round only for pills, dots and the slider. Rust fills mark the main action and outlines mark secondary ones.</p>
+        </div>
+        <div>
+          <span class="kl">Quiz icons</span>
+          <div class="kit-quiz">
+            <img src="../assets/projects/bardo/quiz-spirited.png" alt="Spirited" title="Spirited" loading="lazy">
+            <img src="../assets/projects/bardo/quiz-zero-proof.png" alt="Zero-proof" title="Zero-proof" loading="lazy">
+            <img src="../assets/projects/bardo/quiz-either.png" alt="Either is fine" title="Either is fine" loading="lazy">
+            <img src="../assets/projects/bardo/quiz-sour.png" alt="Sour" title="Sour" loading="lazy">
+            <img src="../assets/projects/bardo/quiz-sweet.png" alt="Sweet" title="Sweet" loading="lazy">
+            <img src="../assets/projects/bardo/quiz-bitter.png" alt="Bitter" title="Bitter" loading="lazy">
+            <img src="../assets/projects/bardo/quiz-herbal.png" alt="Herbal" title="Herbal" loading="lazy">
+            <img src="../assets/projects/bardo/quiz-light-and-refreshing.png" alt="Light and refreshing" title="Light and refreshing" loading="lazy">
+            <img src="../assets/projects/bardo/quiz-rich-and-smooth.png" alt="Rich and smooth" title="Rich and smooth" loading="lazy">
+            <img src="../assets/projects/bardo/quiz-surprise-me.png" alt="Surprise me" title="Surprise me" loading="lazy">
+          </div>
+          <p class="note">Same outline and hand-drawn edge as the drinks, so the quiz feels like part of the menu, not a separate feature.</p>
+        </div>
+        <div class="full">
+          <span class="kl">Hand-drawn</span>
+          <h4 class="kit-h">See it before you sip it.</h4>
+          <p class="note">Every drink is drawn from above in flat color with one charcoal outline, so a zero-proof drink looks just as considered as a cocktail.</p>
+          <div class="kit-drinks">
+            <figure><img src="../assets/projects/bardo/kit/drink-f1.png" alt="" loading="lazy"><figcaption>Citrus Ribbon</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-c1.png" alt="" loading="lazy"><figcaption>Margarita</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-c2.png" alt="" loading="lazy"><figcaption>Mojito</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-c3.png" alt="" loading="lazy"><figcaption>Espresso Martini</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-c4.png" alt="" loading="lazy"><figcaption>Aperol Spritz</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-c5.png" alt="" loading="lazy"><figcaption>Old Fashioned</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-h1.png" alt="" loading="lazy"><figcaption>Yuzu Spritz</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-h2.png" alt="" loading="lazy"><figcaption>Smoked Cherry</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-h3.png" alt="" loading="lazy"><figcaption>Ginger Tea Sour</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-h4.png" alt="" loading="lazy"><figcaption>Pink Static</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-h5.png" alt="" loading="lazy"><figcaption>Cold Brew Tonic</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-h6.png" alt="" loading="lazy"><figcaption>Basil Fizz</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-h7.png" alt="" loading="lazy"><figcaption>Coconut Cloud</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-h8.png" alt="" loading="lazy"><figcaption>Honey Pear Mule</figcaption></figure>
+            <figure><img src="../assets/projects/bardo/kit/drink-x1.png" alt="" loading="lazy"><figcaption>Gin and Tonic</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit-build" aria-label="Build a Honey Pear Mule">
+        <div class="stack">
+          <img src="../assets/projects/bardo/kit/layers/h8/base.svg" alt="Honey Pear Mule, seen from above" loading="lazy">
+          <img data-ice="light" src="../assets/projects/bardo/kit/layers/h8/ice-light.svg" alt="" loading="lazy" style="opacity:0">
+          <img data-ice="regular" src="../assets/projects/bardo/kit/layers/h8/ice-regular.svg" alt="" loading="lazy">
+          <img data-gar="g-pear-slice" src="../assets/projects/bardo/kit/layers/h8/g-pear-slice.svg" alt="" loading="lazy">
+          <img data-gar="g-lime-wedge" src="../assets/projects/bardo/kit/layers/h8/g-lime-wedge.svg" alt="" loading="lazy" style="opacity:0">
+          <img data-gar="g-no-garnish" src="../assets/projects/bardo/kit/layers/h8/g-no-garnish.svg" alt="" loading="lazy" style="opacity:0">
+        </div>
+        <div>
+          <span class="kl">Three layers</span>
+          <p class="note">Each drink is <strong>three stacked layers</strong>: the drink, its ice and its garnish. Changing an option swaps one layer, so the picture always matches the order. Try it:</p>
+          <div class="ctl"><span>Ice</span><div class="seg" data-k="ice"><button type="button" data-v="none" aria-pressed="false">No ice</button><button type="button" data-v="light" aria-pressed="false">Light</button><button type="button" data-v="regular" aria-pressed="true">Regular</button></div></div>
+          <div class="ctl"><span>Garnish</span><div class="seg" data-k="gar"><button type="button" data-v="g-pear-slice" aria-pressed="true">Pear slice</button><button type="button" data-v="g-lime-wedge" aria-pressed="false">Lime wedge</button><button type="button" data-v="g-no-garnish" aria-pressed="false">None</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details -->
+    <section id="details" class="proj-section">
+      <p class="proj-label">Signature details</p>
+      <p>Small moments carry the "playful" attribute without slowing anyone down. Each is optional or happens while you'd be waiting anyway.</p>
+      <div class="moments">
+        <figure>
+          <img src="../assets/projects/bardo/moment-help-me-pick.png" alt="Bunny by the Menu title" loading="lazy">
+          <h4>Help me pick</h4>
+          <p>The bunny by the Menu title spins once when you arrive. Tap him for three quick questions.</p>
+        </figure>
+        <figure>
+          <img src="../assets/projects/bardo/moment-slide.png" alt="Slide to confirm pickup" loading="lazy">
+          <h4>Slide to confirm</h4>
+          <p>The slider fills rust and the text turns to "Enjoy!" once the drink is in your hand.</p>
+        </figure>
+        <figure>
+          <img src="../assets/projects/bardo/moment-tracker.png" alt="Live order tracker" loading="lazy">
+          <h4>Live tracker</h4>
+          <p>Received, Making it, Ready: the line fills as the bar works, so you're not watching the bartender.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Assets -->
+    <section id="assets" class="proj-section">
+      <p class="proj-label">Assets</p>
+      <div class="resources-row">
+        <a href="../assets/projects/bardo/downloads/Bardo Brand Kit.pdf" download="Bardo Brand Kit.pdf" class="resource-link">
+          Brand Kit (PDF)
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1v9M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="../assets/projects/bardo/downloads/Bardo Brand Kit Pamphlet.pdf" download="Bardo Brand Kit Pamphlet.pdf" class="resource-link">
+          Printable Pamphlet (PDF)
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1v9M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <a class="proto-link" href="https://sophietluu.github.io/bardo-app" target="_blank" rel="noopener">
+        Try the clickable prototype
+        <svg width="15" height="9" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Sophie Luu</span>
+    <span>© 2026</span>
+  </footer>
+
+  <div id="contact-overlay">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120.62 178.68" aria-hidden="true">
+      <defs><style>.cls-1-ov{fill:none;stroke:var(--ink);stroke-miterlimit:10;stroke-width:10px}.cls-2-ov{fill:var(--ink);stroke:var(--ink);stroke-miterlimit:10}</style></defs>
+      <path class="cls-2-ov" d="M79.42,43.28c1.99-.85,3.97-1.7,5.96-2.54-.65-2.2-1.5-3.84-2.13-4.9-3.53-5.95-8.98-8.43-10.79-9.16-.32-.13-1.85-.8-3.99-1.19-1.96-.36-4.38-.62-7.13-.54-1.86.05-3.54.25-5.01.5-1.62.26-3.83.79-6.25,1.94-2.13,1.01-3.76,2.19-4.93,3.17-.8.7-1.76,1.68-2.65,3-1.34,2-1.95,3.92-2.24,5.21-.1.43-.46,2.1-.39,4.34.05,1.34.23,5.32,2.87,9.24,1.16,1.74,2.32,2.87,3.24,3.59,1.39,1.09,3.56,2.69,6.38,4.39,2.36,1.43,2.04,1.03,7.37,3.96,4.17,2.29,7.89,4.46,9.18,5.22.48.28.88.52,1.16.68,0,0,1.82,1.17,3.24,2.69,1.27,1.37,3.78,4.06,3.79,7.98,0,4.2-2.88,7.01-3.62,7.68-2.3,2.09-4.97,2.62-6.86,3-1.92.39-3.45.38-4.01.33-1.39-.13-3.12-.41-5.03-1.01-1.73-.54-3.18-1.21-4.33-1.83-1.81-1.13-3.04-2.33-3.82-3.22-1.43-1.61-2.26-3.17-3.31-5.12-.67-1.24-1.16-2.31-1.5-3.07-2.02.83-4.05,1.67-6.07,2.5l.06,68.17,45.87-.17.03-4.66-34.48.14-.07-50.04c.92.46,2,.93,3.24,1.34,1.62.54,3.1.83,4.35,1,1.72.21,3.72.34,5.95.29,2.22-.05,4.2-.28,5.9-.57,1.63-.32,3.6-.84,5.73-1.73,1.67-.69,3.09-1.46,4.27-2.19,1.25-.9,3.02-2.4,4.55-4.69,1.04-1.56,1.69-3.05,2.09-4.22.56-1.62.69-2.93.79-3.8.17-1.56.35-3.16-.07-5.15-.42-1.95-1.21-3.28-2.01-4.64-.51-.87-1.33-2.51-3.01-3.97-3.39-2.94-5.9-4.55-7.48-5.44-.55-.31-1.94-1.07-3.35-1.83-1.56-.83-2.85-1.51-3.74-1.97-1.79-.82-3.66-1.77-5.59-2.86-3.25-1.83-6.08-3.73-8.52-5.57-1.64-1.24-2.14-2.09-2.48-2.55-.63-.88-2.13-3.03-2.08-5.97.02-1.37.35-2.41.51-2.77.34-.79.94-1.92,1.97-3.04,1.87-2.03,4.03-2.77,5.34-3.21,4.87-1.61,9.21-.37,10.51.02,4.61,1.38,7.37,4.17,8.24,5.1,2.92,3.15,3.97,6.5,4.36,8.11Z"/>
+      <path class="cls-1-ov" d="M83.3,8.03c12.15,4.72,29.02,16.2,30.37,31.72.67,13.5-12.15,17.54-12.15,34.41,0,12.82,8.1,16.2,12.15,29.69,5.4,18.89,0,47.91-20.92,62.08-22.94,15.52-51.96,3.37-58.03.67-8.77-4.05-24.29-10.8-27.67-24.29-4.05-15.52,13.5-22.94,12.82-43.86-.67-17.54-13.5-19.57-14.85-37.79-.67-18.89,13.5-36.44,26.32-45.21,3.37-1.35,26.32-16.87,51.96-7.42Z"/>
+    </svg>
+  </div>
+
+  <script src="../assets/main.js?v=2026-12-16"></script>
+  <script>
+    // Brand kit: swap the drink's ice and garnish layers with the same controls as the app
+    document.querySelectorAll('.kit-build .seg button').forEach(b => b.addEventListener('click', () => {
+      const seg = b.parentElement, k = seg.dataset.k, root = b.closest('.kit-build');
+      seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      root.querySelectorAll('[data-' + k + ']').forEach(img => img.style.opacity = img.dataset[k] === b.dataset.v ? 1 : 0);
+    }));
+  </script>
+  <script>
+    // Bardo world covers only the Brand kit: enter as it comes into view, leave when Signature details arrives or when scrolling back above
+    (function () {
+      const kit = document.getElementById('system'), after = document.getElementById('details'), root = document.documentElement;
+      let on = null, t;
+      function check() {
+        const next = kit.getBoundingClientRect().top < innerHeight * 0.7 && after.getBoundingClientRect().top > innerHeight * 0.6;
+        if (next === on) return;
+        if (on !== null) { root.classList.add('bw-anim'); clearTimeout(t); t = setTimeout(() => root.classList.remove('bw-anim'), 800); }
+        on = next; root.classList.toggle('bw', on);
+      }
+      addEventListener('scroll', check, { passive: true });
+      addEventListener('resize', check);
+      check();
+    })();
+  </script>
+  <script>
+    const tlSections = document.querySelectorAll('.proj-section[id]');
+    const tlDots     = Array.from(document.querySelectorAll('.tl-dot'));
+    const tlTrack    = document.querySelector('.timeline-track');
+
+    function updateTimeline(activeId) {
+      const activeIndex = tlDots.findIndex(d => d.getAttribute('href') === '#' + activeId);
+      tlDots.forEach((dot, i) => {
+        dot.classList.remove('active', 'past');
+        if (i === activeIndex) dot.classList.add('active');
+        else if (i < activeIndex) dot.classList.add('past');
+      });
+      if (activeIndex >= 0 && tlTrack) {
+        const active = tlDots[activeIndex];
+        const endY   = active.offsetTop + active.offsetHeight / 2;
+        tlTrack.style.setProperty('--fill-top', '8px');
+        tlTrack.style.setProperty('--fill-h',   Math.max(0, endY - 8) + 'px');
+      }
+    }
+
+    function syncTimeline() {
+      const triggerY = window.scrollY + window.innerHeight * 0.4;
+      let current = tlSections[0];
+      tlSections.forEach(s => { if (s.offsetTop <= triggerY) current = s; });
+      // At the bottom of the page, short final sections never reach the trigger line
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+        current = tlSections[tlSections.length - 1];
+      }
+      updateTimeline(current.id);
+    }
+
+    window.addEventListener('scroll', syncTimeline, { passive: true });
+    syncTimeline();
+  </script>
+  <script>
+    /* Core flows slider: tabs, arrows that loop around, swipe, arrow keys */
+    document.querySelectorAll('[data-slider]').forEach(slider => {
+      const tabs = [...slider.querySelectorAll('.flow-tab')];
+      const slides = [...slider.querySelectorAll('.flow-slide')];
+      const track = slider.querySelector('.flow-track');
+      const viewport = slider.querySelector('.flow-viewport');
+      const count = slider.querySelector('.flow-count');
+      let i = 0;
+
+      const stage = slider.querySelector('.flow-stage');
+      function fit() {
+        viewport.style.height = slides[i].offsetHeight + 'px';
+        // Place the arrows once, centered on the first flow's screenshots, so they don't move between flows
+        const imgs = [...slides[0].querySelectorAll('.screens img')];
+        if (!imgs.length) return;
+        const top0 = stage.getBoundingClientRect().top;
+        // Use the first row only, so on phones (two rows) the arrows don't land on the captions between rows
+        const t = Math.min(...imgs.map(m => m.getBoundingClientRect().top));
+        const row = imgs.filter(m => m.getBoundingClientRect().top - t < 4);
+        const b = Math.max(...row.map(m => m.getBoundingClientRect().bottom));
+        stage.style.setProperty('--ay', ((t + b) / 2 - top0) + 'px');
+      }
+      function go(n, focusTab) {
+        i = (n + slides.length) % slides.length;
+        track.style.transform = `translateX(-${i * 100}%)`;
+        tabs.forEach((t, k) => {
+          t.setAttribute('aria-selected', String(k === i));
+          t.tabIndex = k === i ? 0 : -1;
+          slides[k].setAttribute('aria-hidden', String(k !== i));
+          slides[k].inert = k !== i;
+        });
+        count.textContent = `${i + 1} / ${slides.length}`;
+        if (focusTab) tabs[i].focus();
+        fit();
+      }
+
+      tabs.forEach((t, k) => {
+        t.addEventListener('click', () => go(k));
+        t.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1, true); }
+          if (e.key === 'ArrowLeft')  { e.preventDefault(); go(i - 1, true); }
+        });
+      });
+      slider.querySelectorAll('.flow-arrow').forEach(b =>
+        b.addEventListener('click', () => go(i + Number(b.dataset.dir))));
+
+      let x0 = null, y0 = null;
+      viewport.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      viewport.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+
+      window.addEventListener('resize', fit);
+      slides.forEach(s => s.querySelectorAll('img').forEach(img => img.addEventListener('load', fit)));
+      go(0);
+
+    });
+  </script>
+<script>
+  // Two paths diagram: dotted loop from the last step back to an earlier one
+  (function () {
+    function draw() {
+      document.querySelectorAll('.lane.has-loop').forEach(function (row) {
+        var old = row.querySelector('.loop-svg'); if (old) old.remove();
+        var tiles = row.querySelectorAll('li:not(.gap)');
+        var from = tiles[tiles.length - 1], to = tiles[+row.dataset.loop];
+        if (!from || !to || !from.offsetWidth) return;
+        var R = row.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+        var x1 = a.left + a.width / 2 - R.left, y1 = a.bottom - R.top + 3;
+        var x2 = b.left + b.width / 2 - R.left, y2 = b.bottom - R.top + 3, yb = Math.max(y1, y2) + 16;
+        var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('class', 'loop-svg'); svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('width', R.width); svg.setAttribute('height', R.height);
+        var line = document.createElementNS(ns, 'path'); line.setAttribute('class', 'line');
+        line.setAttribute('d', 'M' + x1 + ' ' + y1 + ' V' + yb + ' H' + x2 + ' V' + (y2 + 4));
+        var head = document.createElementNS(ns, 'path');
+        head.setAttribute('d', 'M' + (x2 - 4) + ' ' + (y2 + 7) + ' L' + x2 + ' ' + (y2 + 2) + ' L' + (x2 + 4) + ' ' + (y2 + 7));
+        svg.appendChild(line); svg.appendChild(head); row.appendChild(svg);
+      });
+    }
+    // Reframe: strike the first question once it is well into view
+    var hmw = document.querySelector('.hmw');
+    if (hmw && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.intersectionRatio >= .6) { hmw.classList.add('in'); io.disconnect(); } });
+      }, { threshold: [.6] });
+      io.observe(hmw);
+    } else if (hmw) { hmw.classList.add('in'); }
+
+    window.addEventListener('load', draw);
+    window.addEventListener('resize', draw);
+    if (document.fonts) document.fonts.ready.then(draw);
+
+    // Phones: tap a step to open its detail full screen
+    var phone = window.matchMedia('(max-width: 720px)');
+    var sheet = document.createElement('div');
+    sheet.className = 'step-sheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.hidden = true;
+    sheet.innerHTML = '<button class="back" type="button" aria-label="Back to the diagram"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>Back</button><p class="who"></p><h4></h4><p class="text"></p><span class="tag">Pain point</span>';
+    document.body.appendChild(sheet);
+    var last = null;
+    function open(li) {
+      last = li;
+      sheet.querySelector('.who').textContent = li.closest('.lane').querySelector('.who').textContent;
+      sheet.querySelector('h4').textContent = li.firstElementChild.textContent;
+      sheet.querySelector('.text').textContent = li.querySelector('.detail').textContent;
+      sheet.querySelector('.tag').style.display = li.classList.contains('pain') ? '' : 'none';
+      sheet.hidden = false; requestAnimationFrame(function () { sheet.classList.add('open'); });
+      document.documentElement.style.overflow = 'hidden';
+      history.pushState({ stepSheet: true }, '');
+      sheet.querySelector('.back').focus();
+    }
+    function close(fromHistory) {
+      if (sheet.hidden) return;
+      sheet.classList.remove('open'); document.documentElement.style.overflow = '';
+      setTimeout(function () { sheet.hidden = true; }, 200);
+      if (last) last.focus();
+      if (!fromHistory && history.state && history.state.stepSheet) history.back();
+    }
+    document.querySelectorAll('.paths li.has-detail').forEach(function (li) {
+      li.addEventListener('click', function () { if (phone.matches) open(li); });
+      li.addEventListener('keydown', function (e) { if (phone.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(li); } });
+    });
+    sheet.querySelector('.back').addEventListener('click', function () { close(false); });
+    window.addEventListener('popstate', function () { close(true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(false); });
+  })();
+</script>
+</body>
+</html>

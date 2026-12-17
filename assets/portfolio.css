@@ -86,10 +86,14 @@ body {
   line-height: 1.15;
 }
 
-/* Full-width featured card */
-.project-card.featured { grid-column: 1 / -1; aspect-ratio: 16/7; }
+/* Card widths follow one rule, so no card needs a class:
+   the most recent project (first) is full width, the rest are half width,
+   and if that leaves an odd one out, the last card goes full width too. */
+.project-grid > .project-card:first-child,
+.project-grid > .project-card:last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 16/7; }
 @media (max-width: 680px) {
-  .project-card.featured { aspect-ratio: 4/3; }
+  .project-grid > .project-card:first-child,
+  .project-grid > .project-card:last-child:nth-child(even) { aspect-ratio: 4/3; }
 }
 
 /* ── Coming soon / empty state ── */
@@ -134,3 +138,37 @@ body {
 .resume-dl-btn:hover { background: var(--sage-ondark); color: var(--ink); }
 
 @media (max-width: 680px) { .section-peek { display: none; } }
+
+/* ── Bardo card: wordmark and tagline beside one large menu screen, with two drinks ── */
+@font-face { font-family: 'Alata'; src: url('../fonts/Alata-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+.bardo-card { background: #3B2E33; container-type: inline-size; }
+.bardo-card-art {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  padding-left: 8%;
+}
+.bardo-card-brand img { display: block; width: 32cqw; height: auto; }
+.bardo-card-brand p { font-family: 'Alata', var(--font-body); font-size: 2.1cqw; color: rgba(248,238,215,.8); margin: 2cqw 0 0; }
+.bardo-card-shot { position: relative; height: 100%; }
+.bardo-card-phone {
+  position: absolute; width: 27cqw; left: 18%; top: 10%;
+  transform: rotate(-7deg); box-shadow: 0 2cqw 5cqw rgba(0,0,0,.45);
+  transition: transform .6s ease, top .6s ease;
+}
+.bardo-card:hover .bardo-card-phone { transform: rotate(-3deg); top: 4%; }
+.bardo-card-drink { position: absolute; width: 9cqw; height: auto; transition: transform .6s ease; }
+.bardo-card:hover .bardo-card-drink { transform: rotate(20deg); }
+
+/* ── "Portfolio" title shows at once, no load animation ── */
+.page-title { opacity: 1; animation: none; }
+
+/* ── Character peeking over the top edge of the first project ── */
+.grid-peek-wrap { position: relative; height: 0; }
+.grid-peek {
+  position: absolute;
+  right: 70px; bottom: -2px;
+  height: clamp(160px, 28vw, 320px); width: auto;
+  pointer-events: none;
+}
+.portfolio-body .project-grid { position: relative; z-index: 1; }
+@media (max-width: 680px) { .grid-peek { display: none; } }

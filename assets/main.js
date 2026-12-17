@@ -191,3 +191,12 @@ document.querySelectorAll('nav a, a.nav-transition').forEach(link => {
     }
   });
 })();
+
+/* ── Overscroll color: footer color below the page, page color above ── */
+function syncOverscroll() {
+  const mid = (document.documentElement.scrollHeight - window.innerHeight) / 2;
+  document.documentElement.classList.toggle('past-middle', window.scrollY > mid);
+}
+window.addEventListener('scroll', syncOverscroll, { passive: true });
+window.addEventListener('resize', syncOverscroll);
+syncOverscroll();
