@@ -142,10 +142,13 @@ footer * { color: inherit; }
   background: var(--rose);
   display: flex; align-items: center; justify-content: center;
   opacity: 0; pointer-events: none;
-  transition: opacity 0.2s ease;
+  /* Fully hidden when not showing: iPhone Safari tints its toolbar from
+     full-screen fixed layers, even transparent ones */
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
 }
-#contact-overlay.active { opacity: 1; pointer-events: all; }
-#contact-overlay.fade-out { opacity: 0; pointer-events: none; }
+#contact-overlay.active { opacity: 1; pointer-events: all; visibility: visible; transition-delay: 0s; }
+#contact-overlay.fade-out { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
 #contact-overlay svg { height: 140px; width: auto; }
 @keyframes trace-overlay { to { stroke-dashoffset: 0; } }
 

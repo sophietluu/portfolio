@@ -10,10 +10,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Stops iPhone turning the 0123456789 type sample into a phone link -->
+  <meta name="format-detection" content="telephone=no" />
   <title>Sophie Luu | Bardo</title>
   <meta name="description" content="Bardo — a bar ordering app and brand system by Sophie Luu. A product design case study.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/shared.css?v=2026-12-16">
+  <link rel="stylesheet" href="../assets/shared.css?v=2026-12-16b">
   <link rel="stylesheet" href="../assets/project.css?v=2026-12-16">
   <link rel="preload" href="../fonts/Alata-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/Gluten-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +39,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .bh-grid { margin: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(2rem, 4vw, 3rem); }
     .bh-kit, .bh-app { font-family: 'Alata', var(--font-body); }
     .bh-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .3fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: stretch; }
-    .bh-slides, .bh-phone { margin-top: auto; }
+    .bh-slides, .bh-app-art { margin-top: auto; }
     .bh-kit, .bh-app { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
     .bh-title { font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1.1; margin-top: clamp(1rem, 2.5vw, 1.75rem); color: var(--ink); }
     .bh-sub { font-size: clamp(.8rem, 1.3vw, 1.05rem); color: var(--soft); margin-top: .35rem; }
@@ -79,9 +81,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     @media (max-width: 720px) {
       .bh-grid { grid-template-columns: 1fr; }
-      .bh-app { display: grid; grid-template-columns: 38% 1fr; grid-template-rows: 1fr auto; column-gap: 1.25rem; }
-      .bh-app .bh-phone { grid-row: 1 / span 2; }
-      .bh-app .bh-title { align-self: end; margin-top: 0; }
+      /* Stacked, the prototype matches the kit: a full-width plum panel, then its title */
+      .bh-app-art { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #3B2E33; box-shadow: 0 6px 16px rgba(35,26,30,.3); }
+      .bh-app-art .bh-phone { position: absolute; width: 40%; left: 30%; top: 12%; border: 0; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
     }
     @media (prefers-reduced-motion: reduce) { .bh-slide, .bh-phone { transition: none; } }
 
@@ -535,7 +537,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </a>
 
         <a class="bh-app" href="https://sophietluu.github.io/bardo-app" target="_blank" rel="noopener">
-          <img class="bh-phone" src="../assets/projects/bardo/screen-menu.png" alt="Bardo menu screen">
+          <div class="bh-app-art"><img class="bh-phone" src="../assets/projects/bardo/screen-menu.png" alt="Bardo menu screen"></div>
           <span class="bh-title">App prototype</span>
           <span class="bh-sub">Clickable, on your phone</span>
         </a>
